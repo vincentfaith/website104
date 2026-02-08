@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhance Your Experience | Serenity Spa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .cta-btn { transition: transform 0.2s; }
+    .cta-btn:hover { transform: scale(1.05); }
+    .no-btn:hover { text-decoration: underline; color: #6B4F4F; }
+    .trust-badge { display: inline-flex; align-items: center; gap: 4px; background: #EFE6DD; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; }
+    #timerBar { transition: width 1s linear; }
+  </style>
+</head>
+<body class="bg-[#EFE6DD] text-center py-24 px-6">
+
+<!-- Step Indicator -->
+<div class="flex justify-center mb-6 gap-2">
+  <div class="w-8 h-2 bg-gray-300 rounded-full"></div>
+  <div class="w-8 h-2 bg-[#8C5A3C] rounded-full"></div>
+  <div class="w-8 h-2 bg-gray-300 rounded-full"></div>
+</div>
+
+<h1 class="text-4xl font-extrabold text-[#6B4F4F] leading-tight">
+  Wait — 90% of Our Clients Add This for<br class="hidden md:block">
+  Deeper, Longer-Lasting Relaxation
+</h1>
+
+<p class="mt-4 max-w-xl mx-auto text-lg text-gray-700">
+  This exclusive upgrade is available only here — it cannot be added later.
+</p>
+
+<!-- Upgrade Card -->
+<div class="bg-white max-w-md mx-auto mt-12 p-8 rounded-2xl shadow-lg border border-[#A97155]">
+  <h2 class="text-2xl font-bold text-[#6B4F4F]">Luxury Hot Stone Therapy Upgrade</h2>
+
+  <p class="mt-4 text-gray-700">
+    Warm stones gently melt deep muscle tension, improve circulation, and extend the calming effect of your massage.
+  </p>
+
+  <ul class="mt-6 text-left space-y-2 text-gray-700">
+    <li>✔ Releases deeper muscle knots</li>
+    <li>✔ Enhances blood flow</li>
+    <li>✔ Leaves your body feeling lighter</li>
+  </ul>
+
+  <!-- Value Stacking -->
+  <p class="mt-4 text-sm text-gray-500 line-through">Regular Price: KWD 12</p>
+  <p class="mt-2 text-3xl font-extrabold text-[#8C5A3C]">Add for Only KWD 7</p>
+
+  <!-- Timer / urgency bar -->
+  <div class="mt-4 bg-gray-200 rounded-full h-4 w-full">
+    <div id="timerBar" class="bg-[#8C5A3C] h-4 rounded-full w-full"></div>
+  </div>
+  <p class="mt-2 text-sm text-gray-600">
+    Offer expires in <span id="timer">0:30</span>
+  </p>
+
+  <!-- CTA Button -->
+  <button onclick="acceptUpsell(7)"
+    class="cta-btn w-full mt-8 bg-[#8C5A3C] hover:bg-[#6B4F4F] text-white py-4 rounded-full font-bold text-lg">
+    Yes, Add This to My Session
+  </button>
+
+  <!-- No-thanks Button -->
+  <button onclick="skipUpsell()"
+    class="no-btn mt-4 text-sm text-gray-500">
+    No thanks, I’ll continue without this upgrade
+  </button>
+
+  <!-- Trust badges -->
+  <div class="flex justify-center mt-6 gap-4 flex-wrap">
+    <div class="trust-badge">🔒 Secure & Private</div>
+    <div class="trust-badge">👩 Women-Only</div>
+    <div class="trust-badge">✅ One-click Add</div>
+  </div>
+</div>
+
+<p class="mt-8 text-xs text-gray-500">
+  One-click add • No re-entry of payment details • Secure
+</p>
+
+<script>
+let timerInterval = null;
+const duration = 30; // 30s countdown
+let remaining = duration;
+
+// Cart functions
+function getCart() {
+  try { return JSON.parse(localStorage.getItem("spaCart")) || {main:0, upsell:0}; }
+  catch(e){ return {main:0, upsell:0}; }
+}
+function saveCart(cart){ localStorage.setItem("spaCart", JSON.stringify(cart)); }
+
+// Upsell accept/skip
+function acceptUpsell(price){
+  const cart = getCart(); cart.upsell = price; saveCart(cart);
+  stopTimer(); window.location.href = "thankyou.html";
+}
+function skipUpsell(){
+  const cart = getCart(); saveCart(cart);
+  stopTimer(); window.location.href = "downsell.html";
+}
+
+// Timer function
+function startTimer(durationSec, displayId, redirectUrl){
+  remaining = durationSec;
+  const display = document.getElementById(displayId);
+  const bar = document.getElementById("timerBar");
+
+  timerInterval = setInterval(() => {
+    const min = Math.floor(remaining/60);
+    const sec = remaining%60;
+    display.textContent = `${min}:${sec<10?"0"+sec:sec}`;
+
+    if(bar) bar.style.width = (remaining/durationSec*100)+"%";
+
+    // Flash red last 10 sec
+    if(remaining <= 10) bar.classList.add("bg-red-600");
+    remaining--;
+
+    if(remaining < 0){ clearInterval(timerInterval); timerInterval=null; window.location.href = redirectUrl; }
+  }, 1000);
+}
+
+function stopTimer(){ if(timerInterval){ clearInterval(timerInterval); timerInterval=null; } }
+
+// Start timer
+startTimer(duration, "timer", "downsell.html");
+</script>
+
+</body>
+</html>
+

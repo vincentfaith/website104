@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Your Booking | Serenity Spa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .trust-badge { display: inline-flex; align-items: center; gap: 4px; background: #EFE6DD; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; }
+    .cta-btn { transition: transform 0.2s; }
+    .cta-btn:hover { transform: scale(1.05); }
+  </style>
+</head>
+<body class="bg-[#F5EFEA]">
+
+<section class="max-w-xl mx-auto py-20 px-6">
+  <!-- Step Indicator -->
+  <div class="flex justify-center mb-6 gap-2">
+    <div class="w-8 h-2 bg-[#8C5A3C] rounded-full"></div>
+    <div class="w-8 h-2 bg-gray-300 rounded-full"></div>
+    <div class="w-8 h-2 bg-gray-300 rounded-full"></div>
+  </div>
+
+  <h1 class="text-3xl font-bold text-center text-[#6B4F4F]">
+    Complete Your Reservation
+  </h1>
+
+  <!-- Countdown Timer -->
+  <p class="text-center mt-2 text-sm text-gray-600">
+    Hurry! Only <span id="slots-left">5</span> slots left today.
+  </p>
+
+  <div class="bg-white mt-10 p-8 rounded-xl shadow">
+    <p class="text-lg font-semibold">Earth Relaxation Signature Package</p>
+    <p class="mt-2">✔ 60-min Massage<br>✔ Aromatherapy<br>✔ Herbal Tea</p>
+
+    <p class="mt-6 text-2xl font-bold text-[#8C5A3C]">KWD 15</p>
+
+    <!-- Trust badges -->
+    <div class="flex justify-center mt-4 gap-4 flex-wrap">
+      <div class="trust-badge">🔒 Secure Payment</div>
+      <div class="trust-badge">👩 Women-Only</div>
+      <div class="trust-badge">✅ Private & Discreet</div>
+    </div>
+
+    <!-- CTA Button -->
+    <button onclick="startOrder()"
+      class="cta-btn block w-full mt-8 bg-[#8C5A3C] text-white py-4 rounded-full font-bold text-lg">
+      Complete My Booking
+    </button>
+  </div>
+</section>
+
+<script>
+  // Simulate countdown for slots
+  let slots = 5;
+  const slotsEl = document.getElementById("slots-left");
+  setInterval(() => {
+    if (slots > 1) {
+      slots -= 1;
+      slotsEl.textContent = slots;
+    }
+  }, 30000); // reduce slot every 30 seconds (for demo)
+
+  // Booking function
+  function startOrder() {
+    const cart = { main: 15, upsell: 0 };
+    localStorage.setItem("spaCart", JSON.stringify(cart));
+    window.location.href = "upsell.html";
+  }
+</script>
+
+</body>
+</html>

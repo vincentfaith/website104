@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed | Serenity Spa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .cta-btn { transition: transform 0.2s; }
+    .cta-btn:hover { transform: scale(1.05); }
+    .trust-badge { display: inline-flex; align-items: center; gap: 4px; background: #EFE6DD; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; }
+  </style>
+</head>
+<body class="bg-[#EFE6DD] text-center py-24 px-6">
+
+<!-- Headline -->
+<h1 class="text-4xl md:text-5xl font-bold text-[#6B4F4F] leading-snug">
+  Your Session Is Reserved 🌿
+</h1>
+
+<p class="mt-6 text-lg text-gray-700 max-w-md mx-auto">
+  Thank you for trusting Serenity Spa. Your booking is confirmed!
+</p>
+
+<!-- Booking Summary -->
+<div class="bg-white max-w-md mx-auto mt-10 p-8 rounded-2xl shadow-lg border border-[#A97155] text-left">
+  <h2 class="text-2xl font-bold text-[#6B4F4F]">Booking Summary</h2>
+  <ul class="mt-4 space-y-2">
+    <li>💆‍♀️ Main Session: Earth Relaxation Signature Package — KWD <span id="mainPrice">0</span></li>
+    <li>✨ Add-ons / Upgrades: <span id="upsellPrice">0</span> KWD</li>
+    <li class="mt-2 font-bold">Total Paid: <span id="total">0</span> KWD</li>
+  </ul>
+</div>
+
+<!-- Trust badges -->
+<div class="flex justify-center mt-6 gap-4 flex-wrap">
+  <div class="trust-badge">🔒 Secure Payment</div>
+  <div class="trust-badge">👩 Women-Only</div>
+  <div class="trust-badge">✅ One-click Add</div>
+</div>
+
+<!-- WhatsApp CTA -->
+<a href="https://wa.me/965XXXXXXXX"
+   class="cta-btn inline-block mt-10 bg-[#8C5A3C] hover:bg-[#6B4F4F] text-white px-10 py-4 rounded-full font-bold text-lg">
+  Confirm via WhatsApp
+</a>
+
+<!-- Optional tip / reminder -->
+<p class="mt-6 max-w-md mx-auto text-sm text-gray-600">
+  Tip: Arrive 10 minutes early to fully enjoy your session. 🌿
+</p>
+
+<!-- Inline JS -->
+<script>
+const cart = JSON.parse(localStorage.getItem("spaCart")) || {main:0, upsell:0};
+document.getElementById("mainPrice").innerText = cart.main;
+document.getElementById("upsellPrice").innerText = cart.upsell;
+document.getElementById("total").innerText = cart.main + cart.upsell;
+</script>
+
+</body>
+</html>

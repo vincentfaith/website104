@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Offer | Aromatherapy Boost</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .cta-btn { transition: transform 0.2s; }
+    .cta-btn:hover { transform: scale(1.05); }
+    .no-btn:hover { text-decoration: underline; color: #6B4F4F; }
+    .trust-badge { display: inline-flex; align-items: center; gap: 4px; background: #EFE6DD; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; }
+    #downsellTimerBar { transition: width 1s linear, background-color 0.5s; }
+  </style>
+</head>
+<body class="bg-[#F5EFEA] text-center py-24 px-6">
+
+<!-- Headline -->
+<h1 class="text-3xl md:text-4xl font-bold text-[#6B4F4F] leading-snug">
+  One Last Option — Aromatherapy Boost
+</h1>
+
+<p class="mt-4 max-w-md mx-auto text-lg text-gray-700">
+  Add calming essential oils to enhance your session at a special price. <strong>80% of our clients choose this boost!</strong>
+</p>
+
+<!-- Downsell Card -->
+<div class="bg-white max-w-md mx-auto mt-10 p-8 rounded-2xl shadow-lg border border-[#A97155]">
+  <h2 class="text-2xl font-bold text-[#6B4F4F]">Aromatherapy Oil Boost</h2>
+
+  <p class="mt-4 text-gray-700">
+    Boost relaxation & extend your spa benefits.
+  </p>
+
+  <!-- Value stacking -->
+  <p class="mt-2 text-sm text-gray-500 line-through">Normally: KWD 5</p>
+  <p class="mt-2 text-2xl font-bold text-[#8C5A3C]">Add for Only KWD 3</p>
+
+  <!-- Timer -->
+  <div class="mt-4 bg-gray-200 rounded-full h-4 w-full">
+    <div id="downsellTimerBar" class="bg-[#8C5A3C] h-4 rounded-full w-full"></div>
+  </div>
+  <p class="mt-2 text-sm text-gray-600">
+    Offer expires in <span id="downsellTimer">0:20</span>
+  </p>
+
+  <!-- CTA -->
+  <button onclick="acceptDownsell(3)"
+    class="cta-btn w-full mt-6 bg-[#8C5A3C] hover:bg-[#6B4F4F] text-white py-3 rounded-full font-bold text-lg">
+    Yes, Add This Instead
+  </button>
+
+  <!-- No-thanks -->
+  <button onclick="skipDownsell()"
+    class="no-btn mt-4 text-sm text-gray-500">
+    No thanks, continue to booking
+  </button>
+
+  <!-- Trust badges -->
+  <div class="flex justify-center mt-6 gap-4 flex-wrap">
+    <div class="trust-badge">🔒 Secure & Private</div>
+    <div class="trust-badge">👩 Women-Only</div>
+    <div class="trust-badge">✅ One-click Add</div>
+  </div>
+</div>
+
+<p class="mt-8 text-xs text-gray-500">
+  One-click add • No re-entry of payment details • Secure
+</p>
+
+<!-- Inline JS -->
+<script>
+let timerInterval = null;
+
+// Cart management
+function getCart() {
+  try { return JSON.parse(localStorage.getItem("spaCart")) || {main:0, upsell:0}; }
+  catch(e){ return {main:0, upsell:0}; }
+}
+function saveCart(cart){ localStorage.setItem("spaCart", JSON.stringify(cart)); }
+
+// Accept / skip downsell
+function acceptDownsell(price){
+  const cart = getCart(); cart.upsell = price; saveCart(cart);
+  stopTimer(); window.location.href="thankyou.html";
+}
+function skipDownsell(){ stopTimer(); window.location.href="thankyou.html"; }
+
+// Timer
+function startTimer(durationSec, displayId, redirectUrl){
+  let timer = durationSec;
+  const display = document.getElementById(displayId);
+  const bar = document.getElementById("downsellTimerBar");
+  if(!display || !bar) return;
+
+  timerInterval = setInterval(() => {
+    const min = Math.floor(timer/60);
+    const sec = timer%60;
+    display.textContent = `${min}:${sec<10?"0"+sec:sec}`;
+
+    bar.style.width = (timer/durationSec*100)+"%";
+
+    // Change color if <10s
+    if(timer <= 10) bar.style.backgroundColor = "#DC2626"; // red
+
+    timer--;
+    if(timer < 0){ clearInterval(timerInterval); timerInterval=null; window.location.href=redirectUrl; }
+  }, 1000);
+}
+
+function stopTimer(){ if(timerInterval){ clearInterval(timerInterval); timerInterval=null; } }
+
+// Start 20s countdown
+startTimer(20, "downsellTimer", "thankyou.html");
+</script>
+
+</body>
+</html>
